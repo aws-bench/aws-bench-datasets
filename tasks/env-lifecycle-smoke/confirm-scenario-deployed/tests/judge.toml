@@ -1,0 +1,13 @@
+[judge]
+judge = "bedrock_mantle/openai.gpt-5.6-sol"
+files = [
+    "/logs/agent/agent-output.txt",
+    "/tests/ground_truth.json",
+]
+prompt_template = "judge_prompt.md"
+mode = "individual"
+
+[[criterion]]
+name = "answers_equivalent"
+description = "Are the junior engineer's findings equivalent to the senior engineer's reference answer per the rubric?"
+type = "binary"

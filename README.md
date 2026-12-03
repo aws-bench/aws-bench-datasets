@@ -25,6 +25,8 @@ The dataset is partitioned in three subsets:
 * BASIC: 78 tasks to assess the fundamental knowledge needed to interact with the AWS services
 * ADVANCED: 47 tasks challenging also for recent frontier models
 
+The `env-lifecycle-smoke` dataset is separate from the 134 tasks. Its one task runs on the smallest scenario: one AWS Systems Manager (SSM) parameter in one Region and no quota requests. Use it to test environment setup, reset and cleanup in a few minutes.
+
 
 ## Structure
 
