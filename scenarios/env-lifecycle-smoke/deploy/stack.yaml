@@ -1,0 +1,27 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: env-lifecycle-smoke scenario. One SSM parameter and the read-only role that the agent uses.
+Resources:
+  MarkerParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /env-lifecycle-smoke/marker
+      Type: String
+      Value: env-lifecycle-smoke-ready
+  ApplicationReadOnlyRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: ApplicationReadOnlyRole
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:root
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/ReadOnlyAccess
+Outputs:
+  ParameterName:
+    Value: !Ref MarkerParameter
+    Export:
+      Name: env-lifecycle-smoke-Marker-us-west-2-ParameterName

@@ -1,0 +1,4 @@
+{
+  "instruction": "What is the value of the SSM parameter /env-lifecycle-smoke/marker in the us-west-2 region?",
+  "expected_answer": "The SSM parameter /env-lifecycle-smoke/marker in us-west-2 has the value env-lifecycle-smoke-ready."
+}
