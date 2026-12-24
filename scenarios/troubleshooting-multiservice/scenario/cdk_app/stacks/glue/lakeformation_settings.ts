@@ -21,8 +21,11 @@ export class LakeFormationSettings extends cdk.Stack {
         new lakeformation.CfnDataLakeSettings(this, 'DataLakeSettings', {
             admins: [
                 {
-                    dataLakePrincipalIdentifier:
-                        `arn:aws:iam::${this.account}:role/cdk-hnb659fds-cfn-exec-role-${this.account}-${this.region}`,
+                    // The execution role of whichever CDK bootstrap this stack deploys with.
+                    dataLakePrincipalIdentifier: cdk.Fn.sub(
+                        (this.synthesizer as cdk.DefaultStackSynthesizer)
+                            .cloudFormationExecutionRoleArn,
+                    ),
                 },
                 {
                     dataLakePrincipalIdentifier:
