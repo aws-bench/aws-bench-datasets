@@ -6,7 +6,7 @@
     "test": "echo 'no tests'"
   },
   "dependencies": {
-    "aws-cdk-lib": "^2.260.0",
+    "aws-cdk-lib": "^2.280.0",
     "constructs": "^10.4.1"
   },
   "devDependencies": {
